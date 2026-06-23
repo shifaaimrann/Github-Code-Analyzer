@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<!-- saved from url=(0112)http://localhost:8501/component/code_editor.code_editor/index.html?streamlitUrl=http%3A%2F%2Flocalhost%3A8501%2F -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style id="ace-streamlit-light">
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+:root {
+    --streamlit-light-font-family: 'Source Code Pro', monospace;
+    --streamlit-light-background-color: rgb(248, 249, 251);
+    --streamlit-light-info-color: #959aa3;
+    --streamlit-light-select-color: #bec2c6;
+    --streamlit-light-select-alt-color: #ecedef;
+    --streamlit-light-select-highlight-color: #d6d8dd;
+    --streamlit-light-primary-text-color: rgb(49, 51, 63);
+    --streamlit-light-secondary-text-color: var(--streamlit-light-primary-text-color);
+    --streamlit-light-root-border-radius: 8px;
+    --streamlit-light-editor-border-radius: 8px;
+    --streamlit-light-active-line-highlight-color: rgb(185 186 188 / 19%);
+    --streamlit-light-box-shadow-color: rgb(0 0 0 / 51%);
+    --streamlit-light-scrollbar-margin: 6px;
+}
+div ::-webkit-scrollbar {
+    background: transparent;
+    width: 6px;
+    opacity: 0.4;
+}
+div ::-webkit-scrollbar-track {
+    background: transparent;
+}html ::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 100px;
+}
+html:hover ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 100px;
+}
+html ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.35);
+}
+body {
+    color-scheme: light;
+}
+#root>.streamlit_code-editor>#REACT_ACE_EDITOR {
+    order: 3;
+}
+#root~div {
+    background: var(--streamlit-light-background-color);
+    border-radius: var(--streamlit-light-root-border-radius);
+    color: var(--streamlit-light-secondary-text-color);
+    font: var(--streamlit-light-font-family);
+    overflow: hidden;
+}
+.ace-streamlit-light {
+    background-color: var(--streamlit-light-background-color);
+    border-radius: var(--streamlit-light-editor-border-radius);
+    color: var(--streamlit-light-primary-text-color);
+    color-scheme: light;
+    line-height: 1.5rem !important;
+}
+.ace-streamlit-light.ace_editor {
+    font-family: var(--streamlit-light-font-family);
+    overflow: hidden;
+}
+#root~div #kbshortcutmenu {
+    border-radius: var(--streamlit-light-root-border-radius) !important;
+    padding-top: 3rem;
+    right: unset;
+    left: 0px;
+    box-shadow: 2px 0px 9px var(--streamlit-light-box-shadow-color);
+    background: var(--streamlit-light-background-color);
+    border-radius: var(--streamlit-light-editor-border-radius);
+    color: var(--streamlit-light-secondary-text-color);
+    color-scheme: light;
+    font: var(--streamlit-light-font-family);
+}
+#root~div #kbshortcutmenu .ace_optionsMenuEntry span.ace_optionsMenuCommand {
+    font-weight: bold;
+}
+#root~div #kbshortcutmenu .ace_optionsMenuEntry span.ace_optionsMenuKey {
+    color: var(--primary-color)
+}
+#root~div .ace_prompt_container {
+    width: unset;
+    margin-top: 8.1%;
+    margin-right: auto;
+    margin-left: auto;
+    background: var(--streamlit-light-background-color);
+    caret-color: var(--primary-color);
+    border-radius: var(--streamlit-light-editor-border-radius);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0px 2px 8px var(--streamlit-light-box-shadow-color);
+    padding: 8px;
+    border-color: var(--primary-color);
+}
+#root~div .ace_prompt_container .ace_editor .ace_scrollbar {
+    margin-left: -1rem;
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm {
+    background-color: inherit;
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm .ace_cursor {
+    margin-top: 0px;
+    color: var(--streamlit-light-secondary-text-color);
+}
+.ace_prompt_container .ace_editor.ace-tm .ace_marker-layer .ace_selected-word,
+.ace_prompt_container .ace_editor.ace-tm .ace_marker-layer .ace_selection {
+    border: none;
+    background: var(--streamlit-light-select-highlight-color);
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm .ace_scroller {
+    color: var(--streamlit-light-secondary-text-color);
+    right: 0px !important;
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm.ace_autocomplete .ace_scroller .ace_content .ace_text-layer>.ace_line {
+    padding-left: 0.3rem;
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm .ace_scroller span.ace_completion-highlight {
+    color: var(--primary-color);
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm .ace_scroller span.ace_completion-message {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm.ace_autocomplete .ace_marker-layer .ace_line-hover {
+    border: 1px solid var(--primary-color);
+    margin-right: 0px;
+    background-color: var(--streamlit-light-select-color);
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm.ace_autocomplete .ace_marker-layer .ace_active-line {
+    background-color: var(--streamlit-light-select-color);
+}
+#root~div .ace_prompt_container .ace_editor.ace-tm.ace_autocomplete {
+    font: var(--streamlit-light-font-family);
+    width: 84% !important;
+    padding-left: 0.2em !important;
+    margin-left: -0.3rem;
+    margin-top: 0.6rem !important;
+    border: none;
+    box-shadow: 0px 4px 9px var(--streamlit-light-box-shadow-color);
+}
+.ace-streamlit-light.ace_editor .ace_search {
+    background: var(--streamlit-light-background-color);
+    border: 1px solid var(--primary-color);
+    ;
+    border-radius: 4px 0px 0px 4px;
+    box-shadow: -4px 3px 8px var(--streamlit-light-box-shadow-color);
+    color: var(--streamlit-light-info-color);
+    margin-top: 25px;
+    margin-right: 1px;
+    padding: 7px 6px 0 7px;
+    opacity: 1;
+    z-index: 999;
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_search_form span {
+    border-radius: var(--streamlit-light-editor-border-radius);
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_search_form span.prev {
+    margin-left: 1px;
+    padding-left: 11px;
+    padding-right: 8px;
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_search_form span.next {
+    padding-left: 8px;
+    padding-right: 12px;
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_search_form span:hover {
+    background-color: var(--streamlit-light-select-alt-color);
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_search_field {
+    background-color: var(--streamlit-light-select-alt-color);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--streamlit-editor-border-radius);
+    color: var(--streamlit-light-secondary-text-color);
+}
+.ace-streamlit-light.ace_editor .ace_search span:after {
+    border-color: #666;
+}
+.ace-streamlit-light.ace_editor .ace_search span:hover:after {
+    border-color: var(--primary-color);
+    font-weight: bold;
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_search_form span:active:after {
+    border-color: var(--streamlit-light-background-color);
+}
+.ace-streamlit-light.ace_editor .ace_search span {
+    background-color: var(--streamlit-light-background-color);
+    border: none;
+}
+.ace-streamlit-light.ace_editor .ace_search span:hover {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_search_form span:active {
+    background-color: var(--primary-color);
+    color: var(--streamlit-light-background-color);
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_replace_form span {
+    border-radius: var(--streamlit-light-editor-border-radius);
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_replace_form span:hover {
+    background-color: var(--streamlit-light-select-alt-color);
+}
+.ace-streamlit-light.ace_editor .ace_search .ace_replace_form span:active {
+    background-color: var(--primary-color);
+    color: var(--streamlit-light-background-color);
+}
+.ace-streamlit-light.ace_editor .ace_replace_form span:active:after {
+    border-color: var(--streamlit-light-background-color);
+}
+input.ace_search_field::selection {
+    background-color: var(--streamlit-light-info-color);
+    color: var(--streamlit-light-background-color) !important;
+}
+input.ace_search_field::-moz-selection {
+    background-color: var(--streamlit-light-info-color);
+    color: var(--streamlit-light-background-color);
+}
+.ace-streamlit-light .ace_search .ace_search_options .ace_button {
+    color: var(--streamlit-light-info-color);
+    opacity: 1;
+}
+.ace-streamlit-light .ace_search .ace_search_options .ace_button:hover {
+    background-color: var(--streamlit-light-select-alt-color);
+}
+.ace-streamlit-light .ace_search .ace_search_options .ace_button:active {
+    background-color: var(--primary-color);
+    color: var(--streamlit-light-background-color);
+}
+.ace-streamlit-light .ace_search .ace_search_options .ace_button.checked {
+    border: 1px solid var(--primary-color) !important;
+}
+.ace-streamlit-light.ace_editor+.ace_tooltip.ace_doc-tooltip {
+    background-color: var(--streamlit-light-select-alt-color);
+    background-image: none;
+    border: none;
+    border-radius: var(--streamlit-light-editor-border-radius);
+    box-shadow: 2px 3px 9px var(--streamlit-light-box-shadow-color);
+    color: var(--streamlit-light-secondary-text-color);
+    font-family: var(--streamlit-light-font-family);
+    font-size: 12px;
+    padding: 1rem;
+    position: absolute;
+}
+.ace-streamlit-light.ace_editor+.ace_tooltip.ace_doc-tooltip>hr {
+    border-top: 1px dashed var(--streamlit-light-secondary-text-color);
+    margin-top: 6px;
+}
+.ace-streamlit-light .ace_tooltip {
+    background: var(--streamlit-light-background-color);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--streamlit-light-editor-border-radius);
+    box-shadow: 2px 3px 9px var(--streamlit-light-box-shadow-color);
+    color: var(--primary-color);
+}
+.ace-streamlit-light .ace_gutter {
+    background: inherit;
+    color: #6a6f7a;
+}
+.ace-streamlit-light .ace_print-margin {
+    background: var(--streamlit-light-select-alt-color);
+    width: 1px;
+}
+#root~div.ace-streamlit-light.ace_editor.ace_autocomplete {
+    background-color: var(--streamlit-light-background-color);
+    border: none;
+    border-radius: var(--streamlit-light-editor-border-radius);
+    box-shadow: 2px 3px 9px var(--streamlit-light-box-shadow-color);
+    min-width: 30ch;
+    width: 20ch;
+}
+.ace-streamlit-light.ace_editor.ace_autocomplete .ace_scroller {
+    margin-right: 1px;
+    margin-top: 3px;
+}
+.ace-streamlit-light.ace_editor.ace_autocomplete .ace_marker-layer {
+    overflow: unset;
+    margin-top: 1px;
+}
+.ace-streamlit-light.ace_editor.ace_autocomplete .ace_marker-layer .ace_line-hover {
+    background-color: var(--streamlit-light-active-line-highlight-color);
+    border: 1px solid var(--primary-color);
+}
+.ace-streamlit-light.ace_editor.ace_autocomplete .ace_completion-highlight {
+    color: var(--primary-color);
+}
+.ace-streamlit-light.ace_autocomplete .ace_completion-meta {
+    color: #c1c1c1;
+    opacity: 1;
+}
+.ace-streamlit-light.ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line {
+    background-color: var(--streamlit-light-active-line-highlight-color);
+}
+.ace-streamlit-light.ace_editor .ace_scroller {
+    right: 0px !important;
+}
+.ace-streamlit-light.ace_editor .ace_scroll-left .ace_content {
+    width: unset !important;
+    right: 0px !important;
+}
+.ace_scrollbar-h::-webkit-scrollbar {
+    height: 6px;
+}
+.ace_scrollbar-v::-webkit-scrollbar {
+    width: 6px;
+}
+html .ace_scrollbar {
+    background: transparent;
+}
+html .ace_scrollbar-v {
+    width: 7px !important;
+    bottom: 1px !important;
+    top: 1px !important;
+    height: unset !important;
+}
+html .ace_scrollbar-v:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.35);
+}
+html .ace_scrollbar-h {
+    height: 7px !important;
+    right: 1px !important;
+    width: unset !important;
+}
+html .ace_scrollbar-h:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.35);
+}
+.ace-streamlit-light .ace_scrollbar-v {
+    width: 7px !important;
+    bottom: var(--streamlit-light-scrollbar-margin) !important;
+    top: var(--streamlit-light-scrollbar-margin) !important;
+    height: unset !important;
+}
+.ace-streamlit-light .ace_scrollbar-h {
+    height: 7px !important;
+    right: var(--streamlit-light-scrollbar-margin) !important;
+    width: unset !important;
+}
+.ace-streamlit-light .ace_cursor {
+    color: #528bff;
+}
+.ace-streamlit-light .ace_marker-layer .ace_selection {
+    background: var(--streamlit-light-select-highlight-color);
+    color: var(--streamlit-light-background-color);
+}
+.ace-streamlit-light.ace_multiselect .ace_selection.ace_start {
+    border-radius: 2px;
+    box-shadow: 0 0 3px 0 var(--streamlit-light-background-color);
+}
+.ace-streamlit-light .ace_marker-layer .ace_step {
+    background: #c6dbae;
+}
+.ace-streamlit-light .ace_marker-layer .ace_bracket {
+    border: 1px solid var(--primary-color);
+    border-radius: unset;
+}
+.ace-streamlit-light .ace_marker-layer .ace_active-line {
+    background: var(--streamlit-light-active-line-highlight-color);
+}
+.ace-streamlit-light .ace_gutter-active-line {
+    background-color: var(--streamlit-light-active-line-highlight-color);
+}
+.ace-streamlit-light .ace_marker-layer .ace_selected-word {
+    border: 1px solid var(--streamlit-light-select-highlight-color);
+}
+.ace-streamlit-light .ace_gutter-cell.ace_error {
+    background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA1klEQVR4nGNgoCX4r6RkAsLkaVZUVPuvqPgditVIN0BBYet/RcX/YKygsIVU213hmmFYXt6TOM3Gxqz/FRVvYBigoHD7v4oKOzG2FyHZmgHGCIOK8GtWUhL7r6j4HsnW1P8KCmlI/I//5eUlcBugoDAbzdm5/xUU8tC8Mwu7Zjk5o/+Kin/RDNiKEhsQ/Pe/vLwhqmYGBsb/CgqHMQJOUfHsf0XFc1gC9BBID8IAefkILJpBuAuKMeUUFMKR/X4FhwG4sYLCFWQDev4rKt4lEXcRTBN0AQCAzfRkqAjjcwAAAABJRU5ErkJggg==);
+    margin-left: 1px;
+}
+.ace-streamlit-light .ace_fold {
+    background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA90lEQVR4nGNgYGBgyCwsdMwpKCrLzi8ux4ZzCorKQGpAahlyCoqdsguK/xODM0GasvKLS4nVkJVfXMoAdkpB8f/6lo7/hWWVGIqKyirBciA2SC1YQ21T2/8rt+7+b+nswdDQ0tXz/9LNO/9LK2sQGtZs3PL/0o3b/9dt2fZ/0ozZ/5euXvd/9oJF/+cuWvp/8crV/4+ePvd/ysw5CA2r1m/6f+XWvf9rN2/7P2n6LAwNh0+e/T911lyEhprGtv837z/6P33uAqxOugxyUlUtQgNIYsLUmf8rahswPV1e9b+hFcnTZAQr8RGXnV/sAI5tEINQ0oApBgCFUEId5TDwNAAAAABJRU5ErkJggg==) !important;
+    border: none !important;
+    opacity: 0.2;
+    width: fit-content !important;
+}
+.ace-streamlit-light .ace_fold:hover {
+    opacity: 0.5;
+}
+.ace-streamlit-light .ace_indent-guide {
+    background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVQImWPQ09NrYAgMjP4PAAtGAwchHMyAAAAAAElFTkSuQmCC) right repeat-y;
+}
+.ace-streamlit-light .ace_indent-guide-active {
+    background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAZSURBVHjaYvj///9/hivKyv8BAAAA//8DACLqBhbvk+/eAAAAAElFTkSuQmCC) right repeat-y;
+}
+/* Token styling */
+.ace-streamlit-light .ace_keyword {
+    color: rgb(28, 131, 225);
+}
+.ace-streamlit-light .ace_punctuation {
+    color: rgb(153, 153, 153);
+}
+.ace-streamlit-light .ace_paren {
+    color: rgb(153, 153, 153);
+}
+.ace-streamlit-light .ace_keyword.ace_operator {
+    color: rgb(237, 111, 19);
+}
+.ace-streamlit-light .ace_keyword.ace_other.ace_unit {
+    color: #d19a66;
+}
+.ace-streamlit-light .ace_constant.ace_language {
+    color: #d19a66;
+}
+.ace-streamlit-light .ace_constant.ace_numeric {
+    color: rgb(41, 176, 157);
+}
+.ace-streamlit-light .ace_constant.ace_character {
+    color: #56b6c2;
+}
+.ace-streamlit-light .ace_constant.ace_other {
+    color: #56b6c2;
+}
+.ace-streamlit-light .ace_support.ace_function {}
+.ace-streamlit-light .ace_support.ace_constant {
+    color: #d19a66;
+}
+.ace-streamlit-light .ace_support.ace_class {
+    color: #e5c07b;
+}
+.ace-streamlit-light .ace_support.ace_type {
+    color: #e5c07b;
+}
+.ace-streamlit-light .ace_storage {
+    color: #c678dd;
+}
+.ace-streamlit-light .ace_storage.ace_type {
+    color: #c678dd;
+}
+.ace-streamlit-light .ace_invalid {
+    background-color: #f2777a;
+    color: #fff;
+}
+.ace-streamlit-light .ace_invalid.ace_deprecated {
+    background-color: #d27b53;
+    color: #272b33;
+}
+.ace-streamlit-light .ace_string {
+    color: rgb(9, 171, 59);
+}
+.ace-streamlit-light .ace_string.ace_regexp {
+    color: #e06c75;
+}
+.ace-streamlit-light .ace_comment {
+    color: var(--streamlit-light-info-color);
+    font-style: italic;
+}
+.ace-streamlit-light .ace_variable {
+    color: #e06c75;
+}
+.ace-streamlit-light .ace_variable.ace_parameter {
+    color: #d19a66;
+}
+.ace-streamlit-light .ace_meta.ace_tag {
+    color: #e06c75;
+}
+.ace-streamlit-light .ace_entity.ace_other.ace_attribute-name {
+    color: #e06c75;
+}
+.ace-streamlit-light .ace_entity.ace_name.ace_function {
+    color: #61afef;
+}
+.ace-streamlit-light .ace_entity.ace_name.ace_tag {
+    color: #e06c75;
+}
+.ace-streamlit-light .ace_markup.ace_heading {
+    color: #98c379;
+}
+
+/*# sourceURL=ace/css/ace-streamlit-light */</style><style id="promtp.css">.ace_prompt_container {
+    max-width: 603px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 3px;
+    background: white;
+    border-radius: 2px;
+    box-shadow: 0px 2px 3px 0px #555;
+}
+/*# sourceURL=ace/css/promtp.css */</style><style id="settings_menu.css">#ace_settingsmenu, #kbshortcutmenu {
+    background-color: #F7F7F7;
+    color: black;
+    box-shadow: -5px 4px 5px rgba(126, 126, 126, 0.55);
+    padding: 1em 0.5em 2em 1em;
+    overflow: auto;
+    position: absolute;
+    margin: 0;
+    bottom: 0;
+    right: 0;
+    top: 0;
+    z-index: 9991;
+    cursor: default;
+}
+
+.ace_dark #ace_settingsmenu, .ace_dark #kbshortcutmenu {
+    box-shadow: -20px 10px 25px rgba(126, 126, 126, 0.25);
+    background-color: rgba(255, 255, 255, 0.6);
+    color: black;
+}
+
+.ace_optionsMenuEntry:hover {
+    background-color: rgba(100, 100, 100, 0.1);
+    transition: all 0.3s
+}
+
+.ace_closeButton {
+    background: rgba(245, 146, 146, 0.5);
+    border: 1px solid #F48A8A;
+    border-radius: 50%;
+    padding: 7px;
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    z-index: 100000;
+}
+.ace_closeButton{
+    background: rgba(245, 146, 146, 0.9);
+}
+.ace_optionsMenuKey {
+    color: darkslateblue;
+    font-weight: bold;
+}
+.ace_optionsMenuCommand {
+    color: darkcyan;
+    font-weight: normal;
+}
+.ace_optionsMenuEntry input, .ace_optionsMenuEntry button {
+    vertical-align: middle;
+}
+
+.ace_optionsMenuEntry button[ace_selected_button=true] {
+    background: #e7e7e7;
+    box-shadow: 1px 0px 2px 0px #adadad inset;
+    border-color: #adadad;
+}
+.ace_optionsMenuEntry button {
+    background: white;
+    border: 1px solid lightgray;
+    margin: 0px;
+}
+.ace_optionsMenuEntry button:hover{
+    background: #f0f0f0;
+}
+/*# sourceURL=ace/css/settings_menu.css */</style><style id="ace_searchbox">
+
+/* ------------------------------------------------------------------------------------------
+ * Editor Search Form
+ * --------------------------------------------------------------------------------------- */
+.ace_search {
+    background-color: #ddd;
+    color: #666;
+    border: 1px solid #cbcbcb;
+    border-top: 0 none;
+    overflow: hidden;
+    margin: 0;
+    padding: 4px 6px 0 4px;
+    position: absolute;
+    top: 0;
+    z-index: 99;
+    white-space: normal;
+}
+.ace_search.left {
+    border-left: 0 none;
+    border-radius: 0px 0px 5px 0px;
+    left: 0;
+}
+.ace_search.right {
+    border-radius: 0px 0px 0px 5px;
+    border-right: 0 none;
+    right: 0;
+}
+
+.ace_search_form, .ace_replace_form {
+    margin: 0 20px 4px 0;
+    overflow: hidden;
+    line-height: 1.9;
+}
+.ace_replace_form {
+    margin-right: 0;
+}
+.ace_search_form.ace_nomatch {
+    outline: 1px solid red;
+}
+
+.ace_search_field {
+    border-radius: 3px 0 0 3px;
+    background-color: white;
+    color: black;
+    border: 1px solid #cbcbcb;
+    border-right: 0 none;
+    outline: 0;
+    padding: 0;
+    font-size: inherit;
+    margin: 0;
+    line-height: inherit;
+    padding: 0 6px;
+    min-width: 17em;
+    vertical-align: top;
+    min-height: 1.8em;
+    box-sizing: content-box;
+}
+.ace_searchbtn {
+    border: 1px solid #cbcbcb;
+    line-height: inherit;
+    display: inline-block;
+    padding: 0 6px;
+    background: #fff;
+    border-right: 0 none;
+    border-left: 1px solid #dcdcdc;
+    cursor: pointer;
+    margin: 0;
+    position: relative;
+    color: #666;
+}
+.ace_searchbtn:last-child {
+    border-radius: 0 3px 3px 0;
+    border-right: 1px solid #cbcbcb;
+}
+.ace_searchbtn:disabled {
+    background: none;
+    cursor: default;
+}
+.ace_searchbtn:hover {
+    background-color: #eef1f6;
+}
+.ace_searchbtn.prev, .ace_searchbtn.next {
+     padding: 0px 0.7em
+}
+.ace_searchbtn.prev:after, .ace_searchbtn.next:after {
+     content: "";
+     border: solid 2px #888;
+     width: 0.5em;
+     height: 0.5em;
+     border-width:  2px 0 0 2px;
+     display:inline-block;
+     transform: rotate(-45deg);
+}
+.ace_searchbtn.next:after {
+     border-width: 0 2px 2px 0 ;
+}
+.ace_searchbtn_close {
+    background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAcCAYAAABRVo5BAAAAZ0lEQVR42u2SUQrAMAhDvazn8OjZBilCkYVVxiis8H4CT0VrAJb4WHT3C5xU2a2IQZXJjiQIRMdkEoJ5Q2yMqpfDIo+XY4k6h+YXOyKqTIj5REaxloNAd0xiKmAtsTHqW8sR2W5f7gCu5nWFUpVjZwAAAABJRU5ErkJggg==) no-repeat 50% 0;
+    border-radius: 50%;
+    border: 0 none;
+    color: #656565;
+    cursor: pointer;
+    font: 16px/16px Arial;
+    padding: 0;
+    height: 14px;
+    width: 14px;
+    top: 9px;
+    right: 7px;
+    position: absolute;
+}
+.ace_searchbtn_close:hover {
+    background-color: #656565;
+    background-position: 50% 100%;
+    color: white;
+}
+
+.ace_button {
+    margin-left: 2px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -o-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    overflow: hidden;
+    opacity: 0.7;
+    border: 1px solid rgba(100,100,100,0.23);
+    padding: 1px;
+    box-sizing:    border-box!important;
+    color: black;
+}
+
+.ace_button:hover {
+    background-color: #eee;
+    opacity:1;
+}
+.ace_button:active {
+    background-color: #ddd;
+}
+
+.ace_button.checked {
+    border-color: #3399ff;
+    opacity:1;
+}
+
+.ace_search_options{
+    margin-bottom: 3px;
+    text-align: right;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -o-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    clear: both;
+}
+
+.ace_search_counter {
+    float: left;
+    font-family: arial;
+    padding: 0 8px;
+}
+/*# sourceURL=ace/css/ace_searchbox */</style><style id="autocompletion.css">
+.ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line {
+    background-color: #CAD6FA;
+    z-index: 1;
+}
+.ace_dark.ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line {
+    background-color: #3a674e;
+}
+.ace_editor.ace_autocomplete .ace_line-hover {
+    border: 1px solid #abbffe;
+    margin-top: -1px;
+    background: rgba(233,233,253,0.4);
+    position: absolute;
+    z-index: 2;
+}
+.ace_dark.ace_editor.ace_autocomplete .ace_line-hover {
+    border: 1px solid rgba(109, 150, 13, 0.8);
+    background: rgba(58, 103, 78, 0.62);
+}
+.ace_completion-meta {
+    opacity: 0.5;
+    margin-left: 0.9em;
+}
+.ace_completion-message {
+    margin-left: 0.9em;
+    color: blue;
+}
+.ace_editor.ace_autocomplete .ace_completion-highlight{
+    color: #2d69c7;
+}
+.ace_dark.ace_editor.ace_autocomplete .ace_completion-highlight{
+    color: #93ca12;
+}
+.ace_editor.ace_autocomplete {
+    width: 300px;
+    z-index: 200000;
+    border: 1px lightgray solid;
+    position: fixed;
+    box-shadow: 2px 3px 5px rgba(0,0,0,.2);
+    line-height: 1.4;
+    background: #fefefe;
+    color: #111;
+}
+.ace_dark.ace_editor.ace_autocomplete {
+    border: 1px #484747 solid;
+    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.51);
+    line-height: 1.4;
+    background: #25282c;
+    color: #c1c1c1;
+}
+.ace_autocomplete .ace_text-layer  {
+    width: calc(100% - 8px);
+}
+.ace_autocomplete .ace_line {
+    display: flex;
+    align-items: center;
+}
+.ace_autocomplete .ace_line > * {
+    min-width: 0;
+    flex: 0 0 auto;
+}
+.ace_autocomplete .ace_line .ace_ {
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ace_autocomplete .ace_completion-spacer {
+    flex: 1;
+}
+.ace_autocomplete.ace_loading:after  {
+    content: "";
+    position: absolute;
+    top: 0px;
+    height: 2px;
+    width: 8%;
+    background: blue;
+    z-index: 100;
+    animation: ace_progress 3s infinite linear;
+    animation-delay: 300ms;
+    transform: translateX(-100%) scaleX(1);
+}
+@keyframes ace_progress {
+    0% { transform: translateX(-100%) scaleX(1) }
+    50% { transform: translateX(625%) scaleX(2) } 
+    100% { transform: translateX(1500%) scaleX(3) } 
+}
+@media (prefers-reduced-motion) {
+    .ace_autocomplete.ace_loading:after {
+        transform: translateX(625%) scaleX(2);
+        animation: none;
+     }
+}
+
+/*# sourceURL=ace/css/autocompletion.css */</style><style id="snippets.css">
+.ace_snippet-marker {
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    background: rgba(194, 193, 208, 0.09);
+    border: 1px dotted rgba(211, 208, 235, 0.62);
+    position: absolute;
+}
+/*# sourceURL=ace/css/snippets.css */</style><style id="error_marker.css">
+    .error_widget_wrapper {
+        background: inherit;
+        color: inherit;
+        border:none
+    }
+    .error_widget {
+        border-top: solid 2px;
+        border-bottom: solid 2px;
+        margin: 5px 0;
+        padding: 10px 40px;
+        white-space: pre-wrap;
+    }
+    .error_widget.ace_error, .error_widget_arrow.ace_error{
+        border-color: #ff5a5a
+    }
+    .error_widget.ace_warning, .error_widget_arrow.ace_warning{
+        border-color: #F1D817
+    }
+    .error_widget.ace_info, .error_widget_arrow.ace_info{
+        border-color: #5a5a5a
+    }
+    .error_widget.ace_ok, .error_widget_arrow.ace_ok{
+        border-color: #5aaa5a
+    }
+    .error_widget_arrow {
+        position: absolute;
+        border: solid 5px;
+        border-top-color: transparent!important;
+        border-right-color: transparent!important;
+        border-left-color: transparent!important;
+        top: -5px;
+    }
+
+/*# sourceURL=ace/css/error_marker.css */</style><style id="ace-tm">undefined
+/*# sourceURL=ace/css/ace-tm */</style><style id="ace_editor.css">
+.ace_br1 {border-top-left-radius    : 3px;}
+.ace_br2 {border-top-right-radius   : 3px;}
+.ace_br3 {border-top-left-radius    : 3px; border-top-right-radius:    3px;}
+.ace_br4 {border-bottom-right-radius: 3px;}
+.ace_br5 {border-top-left-radius    : 3px; border-bottom-right-radius: 3px;}
+.ace_br6 {border-top-right-radius   : 3px; border-bottom-right-radius: 3px;}
+.ace_br7 {border-top-left-radius    : 3px; border-top-right-radius:    3px; border-bottom-right-radius: 3px;}
+.ace_br8 {border-bottom-left-radius : 3px;}
+.ace_br9 {border-top-left-radius    : 3px; border-bottom-left-radius:  3px;}
+.ace_br10{border-top-right-radius   : 3px; border-bottom-left-radius:  3px;}
+.ace_br11{border-top-left-radius    : 3px; border-top-right-radius:    3px; border-bottom-left-radius:  3px;}
+.ace_br12{border-bottom-right-radius: 3px; border-bottom-left-radius:  3px;}
+.ace_br13{border-top-left-radius    : 3px; border-bottom-right-radius: 3px; border-bottom-left-radius:  3px;}
+.ace_br14{border-top-right-radius   : 3px; border-bottom-right-radius: 3px; border-bottom-left-radius:  3px;}
+.ace_br15{border-top-left-radius    : 3px; border-top-right-radius:    3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px;}
+
+
+.ace_editor {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    font: 12px/normal 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'Source Code Pro', 'source-code-pro', monospace;
+    direction: ltr;
+    text-align: left;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.ace_scroller {
+    position: absolute;
+    overflow: hidden;
+    top: 0;
+    bottom: 0;
+    background-color: inherit;
+    -ms-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: text;
+}
+
+.ace_content {
+    position: absolute;
+    box-sizing: border-box;
+    min-width: 100%;
+    contain: style size layout;
+    font-variant-ligatures: no-common-ligatures;
+}
+
+.ace_keyboard-focus:focus {
+    box-shadow: inset 0 0 0 2px #5E9ED6;
+    outline: none;
+}
+
+.ace_dragging .ace_scroller:before{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    content: '';
+    background: rgba(250, 250, 250, 0.01);
+    z-index: 1000;
+}
+.ace_dragging.ace_dark .ace_scroller:before{
+    background: rgba(0, 0, 0, 0.01);
+}
+
+.ace_gutter {
+    position: absolute;
+    overflow : hidden;
+    width: auto;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    cursor: default;
+    z-index: 4;
+    -ms-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    contain: style size layout;
+}
+
+.ace_gutter-active-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.ace_scroller.ace_scroll-left:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-shadow: 17px 0 16px -16px rgba(0, 0, 0, 0.4) inset;
+    pointer-events: none;
+}
+
+.ace_gutter-cell, .ace_gutter-cell_svg-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding-left: 19px;
+    padding-right: 6px;
+    background-repeat: no-repeat;
+}
+
+.ace_gutter-cell_svg-icons .ace_gutter_annotation {
+    margin-left: -14px;
+    float: left;
+}
+
+.ace_gutter-cell .ace_gutter_annotation {
+    margin-left: -19px;
+    float: left;
+}
+
+.ace_gutter-cell.ace_error, .ace_icon.ace_error, .ace_icon.ace_error_fold {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAABOFBMVEX/////////QRswFAb/Ui4wFAYwFAYwFAaWGAfDRymzOSH/PxswFAb/SiUwFAYwFAbUPRvjQiDllog5HhHdRybsTi3/Tyv9Tir+Syj/UC3////XurebMBIwFAb/RSHbPx/gUzfdwL3kzMivKBAwFAbbvbnhPx66NhowFAYwFAaZJg8wFAaxKBDZurf/RB6mMxb/SCMwFAYwFAbxQB3+RB4wFAb/Qhy4Oh+4QifbNRcwFAYwFAYwFAb/QRzdNhgwFAYwFAbav7v/Uy7oaE68MBK5LxLewr/r2NXewLswFAaxJw4wFAbkPRy2PyYwFAaxKhLm1tMwFAazPiQwFAaUGAb/QBrfOx3bvrv/VC/maE4wFAbRPBq6MRO8Qynew8Dp2tjfwb0wFAbx6eju5+by6uns4uH9/f36+vr/GkHjAAAAYnRSTlMAGt+64rnWu/bo8eAA4InH3+DwoN7j4eLi4xP99Nfg4+b+/u9B/eDs1MD1mO7+4PHg2MXa347g7vDizMLN4eG+Pv7i5evs/v79yu7S3/DV7/498Yv24eH+4ufQ3Ozu/v7+y13sRqwAAADLSURBVHjaZc/XDsFgGIBhtDrshlitmk2IrbHFqL2pvXf/+78DPokj7+Fz9qpU/9UXJIlhmPaTaQ6QPaz0mm+5gwkgovcV6GZzd5JtCQwgsxoHOvJO15kleRLAnMgHFIESUEPmawB9ngmelTtipwwfASilxOLyiV5UVUyVAfbG0cCPHig+GBkzAENHS0AstVF6bacZIOzgLmxsHbt2OecNgJC83JERmePUYq8ARGkJx6XtFsdddBQgZE2nPR6CICZhawjA4Fb/chv+399kfR+MMMDGOQAAAABJRU5ErkJggg==");
+    background-repeat: no-repeat;
+    background-position: 2px center;
+}
+
+.ace_gutter-cell.ace_warning, .ace_icon.ace_warning, .ace_icon.ace_warning_fold {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAmVBMVEX///8AAAD///8AAAAAAABPSzb/5sAAAAB/blH/73z/ulkAAAAAAAD85pkAAAAAAAACAgP/vGz/rkDerGbGrV7/pkQICAf////e0IsAAAD/oED/qTvhrnUAAAD/yHD/njcAAADuv2r/nz//oTj/p064oGf/zHAAAAA9Nir/tFIAAAD/tlTiuWf/tkIAAACynXEAAAAAAAAtIRW7zBpBAAAAM3RSTlMAABR1m7RXO8Ln31Z36zT+neXe5OzooRDfn+TZ4p3h2hTf4t3k3ucyrN1K5+Xaks52Sfs9CXgrAAAAjklEQVR42o3PbQ+CIBQFYEwboPhSYgoYunIqqLn6/z8uYdH8Vmdnu9vz4WwXgN/xTPRD2+sgOcZjsge/whXZgUaYYvT8QnuJaUrjrHUQreGczuEafQCO/SJTufTbroWsPgsllVhq3wJEk2jUSzX3CUEDJC84707djRc5MTAQxoLgupWRwW6UB5fS++NV8AbOZgnsC7BpEAAAAABJRU5ErkJggg==");
+    background-repeat: no-repeat;
+    background-position: 2px center;
+}
+
+.ace_gutter-cell.ace_info, .ace_icon.ace_info {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAAJ0Uk5TAAB2k804AAAAPklEQVQY02NgIB68QuO3tiLznjAwpKTgNyDbMegwisCHZUETUZV0ZqOquBpXj2rtnpSJT1AEnnRmL2OgGgAAIKkRQap2htgAAAAASUVORK5CYII=");
+    background-repeat: no-repeat;
+    background-position: 2px center;
+}
+.ace_dark .ace_gutter-cell.ace_info, .ace_dark .ace_icon.ace_info {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAJFBMVEUAAAChoaGAgIAqKiq+vr6tra1ZWVmUlJSbm5s8PDxubm56enrdgzg3AAAAAXRSTlMAQObYZgAAAClJREFUeNpjYMAPdsMYHegyJZFQBlsUlMFVCWUYKkAZMxZAGdxlDMQBAG+TBP4B6RyJAAAAAElFTkSuQmCC");
+}
+
+.ace_icon_svg.ace_error {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiI+CjxnIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJyZWQiIHNoYXBlLXJlbmRlcmluZz0iZ2VvbWV0cmljUHJlY2lzaW9uIj4KPGNpcmNsZSBmaWxsPSJub25lIiBjeD0iOCIgY3k9IjgiIHI9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGxpbmUgeDE9IjExIiB5MT0iNSIgeDI9IjUiIHkyPSIxMSIvPgo8bGluZSB4MT0iMTEiIHkxPSIxMSIgeDI9IjUiIHkyPSI1Ii8+CjwvZz4KPC9zdmc+");
+    background-color: crimson;
+}
+.ace_icon_svg.ace_warning {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiI+CjxnIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJkYXJrb3JhbmdlIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+Cjxwb2x5Z29uIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHBvaW50cz0iOCAxIDE1IDE1IDEgMTUgOCAxIi8+CjxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iMC4wMSIgaGVpZ2h0PSIwLjAxIi8+CjxsaW5lIHgxPSI4IiB5MT0iNiIgeDI9IjgiIHkyPSIxMCIvPgo8L2c+Cjwvc3ZnPg==");
+    background-color: darkorange;
+}
+.ace_icon_svg.ace_info {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiI+CjxnIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJibHVlIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+CjxjaXJjbGUgZmlsbD0ibm9uZSIgY3g9IjgiIGN5PSI4IiByPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjggMTEgOCA4Ii8+Cjxwb2x5bGluZSBwb2ludHM9IjkgOCA2IDgiLz4KPGxpbmUgeDE9IjEwIiB5MT0iMTEiIHgyPSI2IiB5Mj0iMTEiLz4KPHJlY3QgeD0iOCIgeT0iNSIgd2lkdGg9IjAuMDEiIGhlaWdodD0iMC4wMSIvPgo8L2c+Cjwvc3ZnPg==");
+    background-color: royalblue;
+}
+
+.ace_icon_svg.ace_error_fold {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibSAxOC45Mjk4NTEsNy44Mjk4MDc2IGMgMC4xNDYzNTMsNi4zMzc0NjA0IC02LjMyMzE0Nyw3Ljc3Nzg0NDQgLTcuNDc3OTEyLDcuNzc3ODQ0NCAtMi4xMDcyNzI2LC0wLjEyODc1IDUuMTE3Njc4LDAuMzU2MjQ5IDUuMDUxNjk4LC03Ljg3MDA2MTggLTAuNjA0NjcyLC04LjAwMzk3MzQ5IC03LjA3NzI3MDYsLTcuNTYzMTE4OSAtNC44NTczLC03LjQzMDM5NTU2IDEuNjA2LC0wLjExNTE0MjI1IDYuODk3NDg1LDEuMjYyNTQ1OTYgNy4yODM1MTQsNy41MjI2MTI5NiB6IiBmaWxsPSJjcmltc29uIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0ibSA4LjExNDc1NjIsMi4wNTI5ODI4IGMgMy4zNDkxNjk4LDAgNi4wNjQxMzI4LDIuNjc2ODYyNyA2LjA2NDEzMjgsNS45Nzg5NTMgMCwzLjMwMjExMjIgLTIuNzE0OTYzLDUuOTc4OTIwMiAtNi4wNjQxMzI4LDUuOTc4OTIwMiAtMy4zNDkxNDczLDAgLTYuMDY0MTc3MiwtMi42NzY4MDggLTYuMDY0MTc3MiwtNS45Nzg5MjAyIDAuMDA1MzksLTMuMjk5ODg2MSAyLjcxNzI2NTYsLTUuOTczNjQwOCA2LjA2NDE3NzIsLTUuOTc4OTUzIHogbSAwLC0xLjczNTgyNzE5IGMgLTQuMzIxNDgzNiwwIC03LjgyNDc0MDM4LDMuNDU0MDE4NDkgLTcuODI0NzQwMzgsNy43MTQ3ODAxOSAwLDQuMjYwNzI4MiAzLjUwMzI1Njc4LDcuNzE0NzQ1MiA3LjgyNDc0MDM4LDcuNzE0NzQ1MiA0LjMyMTQ0OTgsMCA3LjgyNDY5OTgsLTMuNDU0MDE3IDcuODI0Njk5OCwtNy43MTQ3NDUyIDAsLTIuMDQ2MDkxNCAtMC44MjQzOTIsLTQuMDA4MzY3MiAtMi4yOTE3NTYsLTUuNDU1MTc0NiBDIDEyLjE4MDIyNSwxLjEyOTk2NDggMTAuMTkwMDEzLDAuMzE3MTU1NjEgOC4xMTQ3NTYyLDAuMzE3MTU1NjEgWiBNIDYuOTM3NDU2Myw4LjI0MDU5ODUgNC42NzE4Njg1LDEwLjQ4NTg1MiA2LjAwODY4MTQsMTEuODc2NzI4IDguMzE3MDAzNSw5LjYwMDc5MTEgMTAuNjI1MzM3LDExLjg3NjcyOCAxMS45NjIxMzgsMTAuNDg1ODUyIDkuNjk2NTUwOCw4LjI0MDU5ODUgMTEuOTYyMTM4LDYuMDA2ODA2NiAxMC41NzMyNDYsNC42Mzc0MzM1IDguMzE3MDAzNSw2Ljg3MzQyOTcgNi4wNjA3NjA3LDQuNjM3NDMzNSA0LjY3MTg2ODUsNi4wMDY4MDY2IFoiIGZpbGw9ImNyaW1zb24iIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=");
+    background-color: crimson;
+}
+.ace_icon_svg.ace_warning_fold {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAyMCAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNC43NzY5IDE0LjczMzdMOC42NTE5MiAyLjQ4MzY5QzguMzI5NDYgMS44Mzg3NyA3LjQwOTEzIDEuODM4NzcgNy4wODY2NyAyLjQ4MzY5TDAuOTYxNjY5IDE0LjczMzdDMC42NzA3NzUgMTUuMzE1NSAxLjA5MzgzIDE2IDEuNzQ0MjkgMTZIMTMuOTk0M0MxNC42NDQ4IDE2IDE1LjA2NzggMTUuMzE1NSAxNC43NzY5IDE0LjczMzdaTTMuMTYwMDcgMTQuMjVMNy44NjkyOSA0LjgzMTU2TDEyLjU3ODUgMTQuMjVIMy4xNjAwN1pNOC43NDQyOSAxMS42MjVWMTMuMzc1SDYuOTk0MjlWMTEuNjI1SDguNzQ0MjlaTTYuOTk0MjkgMTAuNzVWNy4yNUg4Ljc0NDI5VjEwLjc1SDYuOTk0MjlaIiBmaWxsPSIjRUM3MjExIi8+CjxwYXRoIGQ9Ik0xMS4xOTkxIDIuOTUyMzhDMTAuODgwOSAyLjMxNDY3IDEwLjM1MzcgMS44MDUyNiA5LjcwNTUgMS41MDlMMTEuMDQxIDEuMDY5NzhDMTEuNjg4MyAwLjk0OTgxNCAxMi4zMzcgMS4yNzI2MyAxMi42MzE3IDEuODYxNDFMMTcuNjEzNiAxMS44MTYxQzE4LjM1MjcgMTMuMjkyOSAxNy41OTM4IDE1LjA4MDQgMTYuMDE4IDE1LjU3NDVDMTYuNDA0NCAxNC40NTA3IDE2LjMyMzEgMTMuMjE4OCAxNS43OTI0IDEyLjE1NTVMMTEuMTk5MSAyLjk1MjM4WiIgZmlsbD0iI0VDNzIxMSIvPgo8L3N2Zz4=");
+    background-color: darkorange;
+}
+
+.ace_scrollbar {
+    contain: strict;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+}
+
+.ace_scrollbar-inner {
+    position: absolute;
+    cursor: text;
+    left: 0;
+    top: 0;
+}
+
+.ace_scrollbar-v{
+    overflow-x: hidden;
+    overflow-y: scroll;
+    top: 0;
+}
+
+.ace_scrollbar-h {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    left: 0;
+}
+
+.ace_print-margin {
+    position: absolute;
+    height: 100%;
+}
+
+.ace_text-input {
+    position: absolute;
+    z-index: 0;
+    width: 0.5em;
+    height: 1em;
+    opacity: 0;
+    background: transparent;
+    -moz-appearance: none;
+    appearance: none;
+    border: none;
+    resize: none;
+    outline: none;
+    overflow: hidden;
+    font: inherit;
+    padding: 0 1px;
+    margin: 0 -1px;
+    contain: strict;
+    -ms-user-select: text;
+    -moz-user-select: text;
+    -webkit-user-select: text;
+    user-select: text;
+    /*with `pre-line` chrome inserts &nbsp; instead of space*/
+    white-space: pre!important;
+}
+.ace_text-input.ace_composition {
+    background: transparent;
+    color: inherit;
+    z-index: 1000;
+    opacity: 1;
+}
+.ace_composition_placeholder { color: transparent }
+.ace_composition_marker { 
+    border-bottom: 1px solid;
+    position: absolute;
+    border-radius: 0;
+    margin-top: 1px;
+}
+
+[ace_nocontext=true] {
+    transform: none!important;
+    filter: none!important;
+    clip-path: none!important;
+    mask : none!important;
+    contain: none!important;
+    perspective: none!important;
+    mix-blend-mode: initial!important;
+    z-index: auto;
+}
+
+.ace_layer {
+    z-index: 1;
+    position: absolute;
+    overflow: hidden;
+    /* workaround for chrome bug https://github.com/ajaxorg/ace/issues/2312*/
+    word-wrap: normal;
+    white-space: pre;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    /* setting pointer-events: auto; on node under the mouse, which changes
+        during scroll, will break mouse wheel scrolling in Safari */
+    pointer-events: none;
+}
+
+.ace_gutter-layer {
+    position: relative;
+    width: auto;
+    text-align: right;
+    pointer-events: auto;
+    height: 1000000px;
+    contain: style size layout;
+}
+
+.ace_text-layer {
+    font: inherit !important;
+    position: absolute;
+    height: 1000000px;
+    width: 1000000px;
+    contain: style size layout;
+}
+
+.ace_text-layer > .ace_line, .ace_text-layer > .ace_line_group {
+    contain: style size layout;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.ace_hidpi .ace_text-layer,
+.ace_hidpi .ace_gutter-layer,
+.ace_hidpi .ace_content,
+.ace_hidpi .ace_gutter {
+    contain: strict;
+}
+.ace_hidpi .ace_text-layer > .ace_line, 
+.ace_hidpi .ace_text-layer > .ace_line_group {
+    contain: strict;
+}
+
+.ace_cjk {
+    display: inline-block;
+    text-align: center;
+}
+
+.ace_cursor-layer {
+    z-index: 4;
+}
+
+.ace_cursor {
+    z-index: 4;
+    position: absolute;
+    box-sizing: border-box;
+    border-left: 2px solid;
+    /* workaround for smooth cursor repaintng whole screen in chrome */
+    transform: translatez(0);
+}
+
+.ace_multiselect .ace_cursor {
+    border-left-width: 1px;
+}
+
+.ace_slim-cursors .ace_cursor {
+    border-left-width: 1px;
+}
+
+.ace_overwrite-cursors .ace_cursor {
+    border-left-width: 0;
+    border-bottom: 1px solid;
+}
+
+.ace_hidden-cursors .ace_cursor {
+    opacity: 0.2;
+}
+
+.ace_hasPlaceholder .ace_hidden-cursors .ace_cursor {
+    opacity: 0;
+}
+
+.ace_smooth-blinking .ace_cursor {
+    transition: opacity 0.18s;
+}
+
+.ace_animate-blinking .ace_cursor {
+    animation-duration: 1000ms;
+    animation-timing-function: step-end;
+    animation-name: blink-ace-animate;
+    animation-iteration-count: infinite;
+}
+
+.ace_animate-blinking.ace_smooth-blinking .ace_cursor {
+    animation-duration: 1000ms;
+    animation-timing-function: ease-in-out;
+    animation-name: blink-ace-animate-smooth;
+}
+    
+@keyframes blink-ace-animate {
+    from, to { opacity: 1; }
+    60% { opacity: 0; }
+}
+
+@keyframes blink-ace-animate-smooth {
+    from, to { opacity: 1; }
+    45% { opacity: 1; }
+    60% { opacity: 0; }
+    85% { opacity: 0; }
+}
+
+.ace_marker-layer .ace_step, .ace_marker-layer .ace_stack {
+    position: absolute;
+    z-index: 3;
+}
+
+.ace_marker-layer .ace_selection {
+    position: absolute;
+    z-index: 5;
+}
+
+.ace_marker-layer .ace_bracket {
+    position: absolute;
+    z-index: 6;
+}
+
+.ace_marker-layer .ace_error_bracket {
+    position: absolute;
+    border-bottom: 1px solid #DE5555;
+    border-radius: 0;
+}
+
+.ace_marker-layer .ace_active-line {
+    position: absolute;
+    z-index: 2;
+}
+
+.ace_marker-layer .ace_selected-word {
+    position: absolute;
+    z-index: 4;
+    box-sizing: border-box;
+}
+
+.ace_line .ace_fold {
+    box-sizing: border-box;
+
+    display: inline-block;
+    height: 11px;
+    margin-top: -2px;
+    vertical-align: middle;
+
+    background-image:
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAJCAYAAADU6McMAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAJpJREFUeNpi/P//PwOlgAXGYGRklAVSokD8GmjwY1wasKljQpYACtpCFeADcHVQfQyMQAwzwAZI3wJKvCLkfKBaMSClBlR7BOQikCFGQEErIH0VqkabiGCAqwUadAzZJRxQr/0gwiXIal8zQQPnNVTgJ1TdawL0T5gBIP1MUJNhBv2HKoQHHjqNrA4WO4zY0glyNKLT2KIfIMAAQsdgGiXvgnYAAAAASUVORK5CYII="),
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAA3CAYAAADNNiA5AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAACJJREFUeNpi+P//fxgTAwPDBxDxD078RSX+YeEyDFMCIMAAI3INmXiwf2YAAAAASUVORK5CYII=");
+    background-repeat: no-repeat, repeat-x;
+    background-position: center center, top left;
+    color: transparent;
+
+    border: 1px solid black;
+    border-radius: 2px;
+
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.ace_dark .ace_fold {
+}
+
+.ace_fold:hover{
+    background-image:
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAJCAYAAADU6McMAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAJpJREFUeNpi/P//PwOlgAXGYGRklAVSokD8GmjwY1wasKljQpYACtpCFeADcHVQfQyMQAwzwAZI3wJKvCLkfKBaMSClBlR7BOQikCFGQEErIH0VqkabiGCAqwUadAzZJRxQr/0gwiXIal8zQQPnNVTgJ1TdawL0T5gBIP1MUJNhBv2HKoQHHjqNrA4WO4zY0glyNKLT2KIfIMAAQsdgGiXvgnYAAAAASUVORK5CYII="),
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAA3CAYAAADNNiA5AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAACBJREFUeNpi+P//fz4TAwPDZxDxD5X4i5fLMEwJgAADAEPVDbjNw87ZAAAAAElFTkSuQmCC");
+}
+
+.ace_tooltip {
+    background-color: #f5f5f5;
+    border: 1px solid gray;
+    border-radius: 1px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color: black;
+    max-width: 100%;
+    padding: 3px 4px;
+    position: fixed;
+    z-index: 999999;
+    box-sizing: border-box;
+    cursor: default;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: normal;
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: normal;
+    pointer-events: none;
+    overflow: auto;
+    max-width: min(60em, 66vw);
+    overscroll-behavior: contain;
+}
+.ace_tooltip pre {
+    white-space: pre-wrap;
+}
+
+.ace_tooltip.ace_dark {
+    background-color: #636363;
+    color: #fff;
+}
+
+.ace_tooltip:focus {
+    outline: 1px solid #5E9ED6;
+}
+
+.ace_icon {
+    display: inline-block;
+    width: 18px;
+    vertical-align: top;
+}
+
+.ace_icon_svg {
+    display: inline-block;
+    width: 12px;
+    vertical-align: top;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: 12px;
+    -webkit-mask-position: center;
+}
+
+.ace_folding-enabled > .ace_gutter-cell, .ace_folding-enabled > .ace_gutter-cell_svg-icons {
+    padding-right: 13px;
+}
+
+.ace_fold-widget {
+    box-sizing: border-box;
+
+    margin: 0 -12px 0 1px;
+    display: none;
+    width: 11px;
+    vertical-align: top;
+
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAANElEQVR42mWKsQ0AMAzC8ixLlrzQjzmBiEjp0A6WwBCSPgKAXoLkqSot7nN3yMwR7pZ32NzpKkVoDBUxKAAAAABJRU5ErkJggg==");
+    background-repeat: no-repeat;
+    background-position: center;
+
+    border-radius: 3px;
+    
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.ace_folding-enabled .ace_fold-widget {
+    display: inline-block;   
+}
+
+.ace_fold-widget.ace_end {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAANElEQVR42m3HwQkAMAhD0YzsRchFKI7sAikeWkrxwScEB0nh5e7KTPWimZki4tYfVbX+MNl4pyZXejUO1QAAAABJRU5ErkJggg==");
+}
+
+.ace_fold-widget.ace_closed {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAGCAYAAAAG5SQMAAAAOUlEQVR42jXKwQkAMAgDwKwqKD4EwQ26sSOkVWjgIIHAzPiCgaqiqnJHZnKICBERHN194O5b9vbLuAVRL+l0YWnZAAAAAElFTkSuQmCCXA==");
+}
+
+.ace_fold-widget:hover {
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.ace_fold-widget:active {
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+/**
+ * Dark version for fold widgets
+ */
+.ace_dark .ace_fold-widget {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHklEQVQIW2P4//8/AzoGEQ7oGCaLLAhWiSwB146BAQCSTPYocqT0AAAAAElFTkSuQmCC");
+}
+.ace_dark .ace_fold-widget.ace_end {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAH0lEQVQIW2P4//8/AxQ7wNjIAjDMgC4AxjCVKBirIAAF0kz2rlhxpAAAAABJRU5ErkJggg==");
+}
+.ace_dark .ace_fold-widget.ace_closed {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAFCAYAAACAcVaiAAAAHElEQVQIW2P4//+/AxAzgDADlOOAznHAKgPWAwARji8UIDTfQQAAAABJRU5ErkJggg==");
+}
+.ace_dark .ace_fold-widget:hover {
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.ace_dark .ace_fold-widget:active {
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.ace_inline_button {
+    border: 1px solid lightgray;
+    display: inline-block;
+    margin: -1px 8px;
+    padding: 0 5px;
+    pointer-events: auto;
+    cursor: pointer;
+}
+.ace_inline_button:hover {
+    border-color: gray;
+    background: rgba(200,200,200,0.2);
+    display: inline-block;
+    pointer-events: auto;
+}
+
+.ace_fold-widget.ace_invalid {
+    background-color: #FFB4B4;
+    border-color: #DE5555;
+}
+
+.ace_fade-fold-widgets .ace_fold-widget {
+    transition: opacity 0.4s ease 0.05s;
+    opacity: 0;
+}
+
+.ace_fade-fold-widgets:hover .ace_fold-widget {
+    transition: opacity 0.05s ease 0.05s;
+    opacity:1;
+}
+
+.ace_underline {
+    text-decoration: underline;
+}
+
+.ace_bold {
+    font-weight: bold;
+}
+
+.ace_nobold .ace_bold {
+    font-weight: normal;
+}
+
+.ace_italic {
+    font-style: italic;
+}
+
+
+.ace_error-marker {
+    background-color: rgba(255, 0, 0,0.2);
+    position: absolute;
+    z-index: 9;
+}
+
+.ace_highlight-marker {
+    background-color: rgba(255, 255, 0,0.2);
+    position: absolute;
+    z-index: 8;
+}
+
+.ace_mobile-menu {
+    position: absolute;
+    line-height: 1.5;
+    border-radius: 4px;
+    -ms-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    background: white;
+    box-shadow: 1px 3px 2px grey;
+    border: 1px solid #dcdcdc;
+    color: black;
+}
+.ace_dark > .ace_mobile-menu {
+    background: #333;
+    color: #ccc;
+    box-shadow: 1px 3px 2px grey;
+    border: 1px solid #444;
+
+}
+.ace_mobile-button {
+    padding: 2px;
+    cursor: pointer;
+    overflow: hidden;
+}
+.ace_mobile-button:hover {
+    background-color: #eee;
+    opacity:1;
+}
+.ace_mobile-button:active {
+    background-color: #ddd;
+}
+
+.ace_placeholder {
+    font-family: arial;
+    transform: scale(0.9);
+    transform-origin: left;
+    white-space: pre;
+    opacity: 0.7;
+    margin: 0 10px;
+}
+
+.ace_ghost_text {
+    opacity: 0.5;
+    font-style: italic;
+}
+
+.ace_ghost_text > div {
+    white-space: pre;
+}
+
+.ghost_text_line_wrapped::after {
+    content: "↩";
+    position: absolute;
+}
+
+.ace_lineWidgetContainer.ace_ghost_text {
+    margin: 0px 4px
+}
+
+.ace_screenreader-only {
+    position:absolute;
+    left:-10000px;
+    top:auto;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+}
+/*# sourceURL=ace/css/ace_editor.css */</style><style id="ace_scrollbar.css">.ace_editor>.ace_sb-v div, .ace_editor>.ace_sb-h div{
+  position: absolute;
+  background: rgba(128, 128, 128, 0.6);
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 1px solid #bbb;
+  border-radius: 2px;
+  z-index: 8;
+}
+.ace_editor>.ace_sb-v, .ace_editor>.ace_sb-h {
+  position: absolute;
+  z-index: 6;
+  background: none;
+  overflow: hidden!important;
+}
+.ace_editor>.ace_sb-v {
+  z-index: 6;
+  right: 0;
+  top: 0;
+  width: 12px;
+}
+.ace_editor>.ace_sb-v div {
+  z-index: 8;
+  right: 0;
+  width: 100%;
+}
+.ace_editor>.ace_sb-h {
+  bottom: 0;
+  left: 0;
+  height: 12px;
+}
+.ace_editor>.ace_sb-h div {
+  bottom: 0;
+  height: 100%;
+}
+.ace_editor>.ace_sb_grabbed {
+  z-index: 8;
+  background: #000;
+}
+/*# sourceURL=ace/css/ace_scrollbar.css */</style><title>Streamlit Component</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="Streamlit Component"><link rel="stylesheet" href="./bootstrap.min.css"><style>
+    :root {
+      --primary-color: #ff4b4b;
+      --background-color: #0e1117;
+      --secondary-background-color: #262730;
+      --text-color: #fafafa;
+      --font: "Source Sans", sans-serif;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+    }
+  </style><style data-styled="active" data-styled-version="5.3.11"></style><script src="./c7b1c44013938dc49548d0e944959160.js.download"></script><script src="./88c955bb68ed2e4a59c0b29a6a689e16.js.download"></script><style>
+    :root {
+      --primary-color: #ff4b4b;
+      --background-color: #0e1117;
+      --secondary-background-color: #262730;
+      --text-color: #fafafa;
+      --font: "Source Sans", sans-serif;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+    }
+  </style></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div class="CodeEditor__StyledCodeEditor-sc-wmif04-0 CodeEditor___StyledStyledCodeEditor-sc-wmif04-1 jlROGL streamlit_code-editor dark"><div id="REACT_ACE_EDITOR" class=" ace_editor ace-streamlit-light" style="width: auto; height: 8445px; font-size: 14px; font-family: &quot;Source Code Pro&quot;, monospace;"><textarea class="ace_text-input" wrap="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-haspopup="false" aria-autocomplete="both" role="textbox" style="opacity: 0; font-size: 1px; height: 1px; width: 1px; top: 4647px; left: 37px;"></textarea><div class="ace_gutter ace_fade-fold-widgets" aria-hidden="true" style="left: 0px; width: 33px;"><div class="ace_layer ace_gutter-layer ace_folding-enabled" style="height: 1e+06px; top: 15px; left: 0px; width: 33px;"><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 0px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 24px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 48px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 72px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 96px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 120px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 144px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 168px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 192px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 9 through 75" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 216px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 240px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 264px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 288px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 312px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 336px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 360px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 384px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 408px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 432px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 456px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 480px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 504px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 528px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 552px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 576px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 600px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 624px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 648px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 672px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 696px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 720px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 744px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 768px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 792px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 816px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 840px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 864px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 888px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 912px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 936px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 960px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 984px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1008px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 1032px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 44 through 54" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1056px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1080px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1104px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1128px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1152px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1176px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1200px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1224px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1248px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1272px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1296px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1320px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1344px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1368px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1392px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1416px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1440px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1464px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1488px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1512px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1536px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1560px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1584px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1608px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1632px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1656px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1680px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1704px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1728px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1752px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1776px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1800px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1824px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1848px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1872px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1896px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 1920px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 81 through 93" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1944px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1968px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 1992px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2016px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2040px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2064px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2088px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2112px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2136px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2160px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2184px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2208px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2232px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2256px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2280px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2304px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2328px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2352px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2376px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2400px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2424px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2448px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2472px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2496px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2520px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2544px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2568px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2592px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2616px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2640px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2664px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2688px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2712px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2736px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2760px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2784px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2808px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2832px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2856px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 2880px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 121 through 127" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2904px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2928px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2952px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 2976px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3000px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3024px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3048px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3072px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 3096px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 130 through 141" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3120px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3144px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3168px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3192px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3216px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3240px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3264px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3288px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3312px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3336px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3360px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3384px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3408px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 3432px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 144 through 151" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3456px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3480px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3504px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3528px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3552px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3576px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3600px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3624px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3648px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 3672px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 154 through 187" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3696px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3720px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3744px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3768px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3792px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3816px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3840px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3864px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3888px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3912px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3936px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3960px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 3984px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4008px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4032px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4056px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4080px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4104px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4128px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4152px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4176px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4200px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4224px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4248px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4272px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4296px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4320px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4344px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4368px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4392px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4416px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4440px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4464px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4488px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4512px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="false" style="height: 24px; top: 4536px;"><span class="ace_fold-widget ace_start ace_open" role="button" tabindex="-1" aria-label="Toggle code folding, rows 190 through 192" aria-expanded="true" title="Fold code" style="height: 24px; display: inline-block;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4560px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell " aria-hidden="true" style="height: 24px; top: 4584px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div><div class="ace_gutter-cell ace_gutter-active-line " aria-hidden="true" style="height: 24px; top: 4608px;"><span tabindex="0" style="display: none;"></span><span tabindex="0" style="display: none;"><span></span></span></div></div></div><div class="ace_scroller " style="line-height: 24px; left: 33px; right: 0px; bottom: 0px;"><div class="ace_content" style="top: 15px; left: 0px; width: 949px; height: 8478px;"><div class="ace_layer ace_print-margin-layer"><div class="ace_print-margin" style="left: 676px; visibility: hidden;"></div></div><div class="ace_layer ace_marker-layer"><div class="ace_active-line" style="height: 24px; top: 4608px; left: 0px; right: 0px;"></div></div><div class="ace_layer ace_text-layer" style="height: 1e+06px; margin: 0px 4px; top: 0px; left: 0px;"><div class="ace_line" style="height: 24px; top: 0px;"><span class="ace_comment">#include "Header Files/Obstacle.hpp"</span></div><div class="ace_line" style="height: 24px; top: 24px;"><span class="ace_comment">#include &lt;cmath&gt;</span></div><div class="ace_line" style="height: 24px; top: 48px;"></div><div class="ace_line" style="height: 24px; top: 72px;"><span class="ace_identifier">static</span> <span class="ace_identifier">const</span> <span class="ace_support ace_function">float</span> <span class="ace_identifier">PI</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_constant ace_numeric">3.14159265</span><span class="ace_identifier">f</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 96px;"></div><div class="ace_line" style="height: 24px; top: 120px;"><span class="ace_identifier">ColorSquare</span><span class="ace_punctuation">::</span><span class="ace_identifier">ColorSquare</span><span class="ace_paren ace_lparen">(</span><span class="ace_support ace_function">float</span> <span class="ace_identifier">x</span><span class="ace_punctuation">,</span> <span class="ace_support ace_function">float</span> <span class="ace_identifier">y</span><span class="ace_punctuation">,</span> <span class="ace_support ace_function">float</span> <span class="ace_identifier">sideLength</span><span class="ace_punctuation">,</span> <span class="ace_support ace_function">float</span> <span class="ace_identifier">thickness</span><span class="ace_punctuation">,</span> <span class="ace_support ace_function">float</span> <span class="ace_identifier">rotationSpeed</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 144px;">    <span class="ace_punctuation">:</span> <span class="ace_identifier">m_size</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">sideLength</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">,</span> <span class="ace_identifier">m_thickness</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">thickness</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 168px;">      <span class="ace_identifier">m_rotationSpeed</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">rotationSpeed</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">,</span> <span class="ace_identifier">m_rotation</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">0.</span><span class="ace_identifier">f</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 192px;"><span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 216px;">    <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">From</span> <span class="ace_identifier">Element</span></div><div class="ace_line" style="height: 24px; top: 240px;">    <span class="ace_identifier">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">x</span><span class="ace_punctuation">,</span> <span class="ace_identifier">y</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 264px;">    <span class="ace_identifier">isActive</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">true</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 288px;">    <span class="ace_identifier">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span><span class="ace_punctuation">::</span><span class="ace_identifier">White</span><span class="ace_punctuation">;</span> <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">base</span> <span class="ace_identifier">color</span><span class="ace_punctuation">,</span> <span class="ace_keyword">not</span> <span class="ace_identifier">used</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">each</span> <span class="ace_identifier">side</span> <span class="ace_identifier">has</span> <span class="ace_identifier">its</span> <span class="ace_identifier">own</span> <span class="ace_identifier">color</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 312px;"></div><div class="ace_line" style="height: 24px; top: 336px;">    <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">From</span> <span class="ace_identifier">Obstacle</span></div><div class="ace_line" style="height: 24px; top: 360px;">    <span class="ace_identifier">size</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">clear</span><span class="ace_paren ace_lparen">(</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 384px;">    <span class="ace_identifier">size</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">push_back</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">sideLength</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 408px;">    <span class="ace_identifier">size</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">push_back</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">thickness</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 432px;"></div><div class="ace_line" style="height: 24px; top: 456px;">    <span class="ace_support ace_function">float</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sideLength</span> <span class="ace_keyword ace_operator">*</span> <span class="ace_constant ace_numeric">0.5</span><span class="ace_identifier">f</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 480px;">    <span class="ace_support ace_function">float</span> <span class="ace_identifier">inner</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">thickness</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 504px;"></div><div class="ace_line" style="height: 24px; top: 528px;">    <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Define</span> <span class="ace_identifier">the</span> <span class="ace_constant ace_numeric">4</span> <span class="ace_identifier">colors</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">same</span> <span class="ace_keyword">as</span> <span class="ace_identifier">wheel</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 552px;">    <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">0</span><span class="ace_paren ace_rparen">]</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">255</span><span class="ace_punctuation">,</span> <span class="ace_constant ace_numeric">0</span><span class="ace_punctuation">,</span> <span class="ace_constant ace_numeric">255</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span> <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Pink</span>  <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">Left</span></div><div class="ace_line" style="height: 24px; top: 576px;">    <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">0</span><span class="ace_paren ace_rparen">]</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span><span class="ace_punctuation">::</span><span class="ace_identifier">White</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 600px;">    <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">]</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span><span class="ace_punctuation">::</span><span class="ace_identifier">Blue</span><span class="ace_punctuation">;</span>        <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Blue</span>  <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">Top</span></div><div class="ace_line" style="height: 24px; top: 624px;">    <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">]</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span><span class="ace_punctuation">::</span><span class="ace_identifier">Yellow</span><span class="ace_punctuation">;</span>      <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Yellow</span> <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">Right</span></div><div class="ace_line" style="height: 24px; top: 648px;">    <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">]</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span><span class="ace_punctuation">::</span><span class="ace_identifier">Red</span><span class="ace_punctuation">;</span>         <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Red</span>   <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">Bottom</span></div><div class="ace_line" style="height: 24px; top: 672px;"></div><div class="ace_line" style="height: 24px; top: 696px;">    <span class="ace_identifier">m_vertices</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">setPrimitiveType</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Quads</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 720px;"><span class="ace_identifier">m_vertices</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">resize</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">16</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span> <span class="ace_keyword ace_operator">//</span> <span class="ace_constant ace_numeric">4</span> <span class="ace_identifier">vertices</span> × <span class="ace_constant ace_numeric">4</span> <span class="ace_identifier">sides</span></div><div class="ace_line" style="height: 24px; top: 744px;"></div><div class="ace_line" style="height: 24px; top: 768px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_support ace_function">float</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">m_size</span> <span class="ace_keyword ace_operator">*</span> <span class="ace_constant ace_numeric">0.5</span><span class="ace_identifier">f</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 792px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_support ace_function">float</span> <span class="ace_identifier">inner</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">m_thickness</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 816px;"></div><div class="ace_line" style="height: 24px; top: 840px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">SIDE</span> <span class="ace_identifier">INDEXING</span></div><div class="ace_line" style="height: 24px; top: 864px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_constant ace_numeric">0</span>–<span class="ace_constant ace_numeric">3</span>   <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">Left</span></div><div class="ace_line" style="height: 24px; top: 888px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_constant ace_numeric">4</span>–<span class="ace_constant ace_numeric">7</span>   <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">Top</span></div><div class="ace_line" style="height: 24px; top: 912px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_constant ace_numeric">8</span>–<span class="ace_constant ace_numeric">11</span>  <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">Right</span></div><div class="ace_line" style="height: 24px; top: 936px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_constant ace_numeric">12</span>–<span class="ace_constant ace_numeric">15</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">Bottom</span></div><div class="ace_line" style="height: 24px; top: 960px;"></div><div class="ace_line" style="height: 24px; top: 984px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Helper</span> <span class="ace_identifier">to</span> <span class="ace_identifier">write</span> <span class="ace_identifier">one</span> <span class="ace_identifier">quad</span></div><div class="ace_line" style="height: 24px; top: 1008px;"><span class="ace_identifier">auto</span> <span class="ace_identifier">quad</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_paren ace_lparen">[</span><span class="ace_keyword ace_operator">&amp;</span><span class="ace_paren ace_rparen">]</span><span class="ace_paren ace_lparen">(</span><span class="ace_support ace_function">int</span> <span class="ace_identifier">start</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">a</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">b</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">c</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">d</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span> <span class="ace_identifier">col</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 1032px;"><span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 1056px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">0</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">a</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1080px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">b</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1104px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">c</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1128px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">d</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1152px;"></div><div class="ace_line" style="height: 24px; top: 1176px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">0</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">col</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1200px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">col</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1224px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">col</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1248px;">    <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">start</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">col</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1272px;"><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1296px;"></div><div class="ace_line" style="height: 24px; top: 1320px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">LEFT</span> <span class="ace_identifier">SIDE</span></div><div class="ace_line" style="height: 24px; top: 1344px;"><span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">0</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1368px;">     <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1392px;">     <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">0</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1416px;"></div><div class="ace_line" style="height: 24px; top: 1440px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">TOP</span> <span class="ace_identifier">SIDE</span></div><div class="ace_line" style="height: 24px; top: 1464px;"><span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">4</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1488px;">     <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1512px;">     <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1536px;"></div><div class="ace_line" style="height: 24px; top: 1560px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">RIGHT</span> <span class="ace_identifier">SIDE</span></div><div class="ace_line" style="height: 24px; top: 1584px;"><span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">8</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1608px;">     <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1632px;">     <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1656px;"></div><div class="ace_line" style="height: 24px; top: 1680px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">BOTTOM</span> <span class="ace_identifier">SIDE</span></div><div class="ace_line" style="height: 24px; top: 1704px;"><span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">12</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1728px;">     <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 1752px;">     <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1776px;"><span class="ace_paren ace_rparen">}</span></div><div class="ace_line" style="height: 24px; top: 1800px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Square</span> <span class="ace_identifier">outline</span> <span class="ace_identifier">using</span> <span class="ace_identifier">triangle</span> <span class="ace_identifier">strips</span></div><div class="ace_line" style="height: 24px; top: 1824px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_identifier">m_vertices</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">setPrimitiveType</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">TriangleStrip</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1848px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_identifier">m_vertices</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">resize</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">16</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1872px;"></div><div class="ace_line" style="height: 24px; top: 1896px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_identifier">auto</span> <span class="ace_identifier">quad</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_paren ace_lparen">[</span><span class="ace_keyword ace_operator">&amp;</span><span class="ace_paren ace_rparen">]</span><span class="ace_paren ace_lparen">(</span><span class="ace_support ace_function">int</span> <span class="ace_identifier">idx</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">o1</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">o2</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">i1</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">i2</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span> <span class="ace_identifier">c</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 1920px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 1944px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">o1</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1968px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">c</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 1992px;"></div><div class="ace_line" style="height: 24px; top: 2016px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">i1</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2040px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">c</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2064px;"></div><div class="ace_line" style="height: 24px; top: 2088px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">o2</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2112px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">c</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2136px;"></div><div class="ace_line" style="height: 24px; top: 2160px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">position</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">i2</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2184px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_vertices</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">idx</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">color</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">c</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2208px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2232px;"></div><div class="ace_line" style="height: 24px; top: 2256px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Left</span></div><div class="ace_line" style="height: 24px; top: 2280px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">0</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2304px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2328px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2352px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">0</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2376px;"></div><div class="ace_line" style="height: 24px; top: 2400px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Top</span></div><div class="ace_line" style="height: 24px; top: 2424px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">4</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2448px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2472px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2496px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2520px;"></div><div class="ace_line" style="height: 24px; top: 2544px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Right</span></div><div class="ace_line" style="height: 24px; top: 2568px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">8</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2592px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2616px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2640px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2664px;"></div><div class="ace_line" style="height: 24px; top: 2688px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Bottom</span></div><div class="ace_line" style="height: 24px; top: 2712px;"><span class="ace_keyword ace_operator">//</span>     <span class="ace_identifier">quad</span><span class="ace_paren ace_lparen">(</span><span class="ace_constant ace_numeric">12</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2736px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">half</span><span class="ace_punctuation">,</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2760px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_paren ace_lparen">{</span><span class="ace_keyword ace_operator">-</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span> <span class="ace_paren ace_lparen">{</span><span class="ace_identifier">inner</span><span class="ace_punctuation">,</span> <span class="ace_identifier">inner</span><span class="ace_paren ace_rparen">}</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 2784px;"><span class="ace_keyword ace_operator">//</span>         <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">])</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2808px;"><span class="ace_keyword ace_operator">//</span> <span class="ace_paren ace_rparen">}</span></div><div class="ace_line" style="height: 24px; top: 2832px;"></div><div class="ace_line" style="height: 24px; top: 2856px;"><span class="ace_identifier">void</span> <span class="ace_identifier">ColorSquare</span><span class="ace_punctuation">::</span><span class="ace_identifier">update</span><span class="ace_paren ace_lparen">(</span><span class="ace_support ace_function">float</span> <span class="ace_identifier">dt</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 2880px;"><span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 2904px;">    <span class="ace_keyword">if</span> <span class="ace_paren ace_lparen">(</span>!<span class="ace_identifier">isActive</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword">return</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2928px;"></div><div class="ace_line" style="height: 24px; top: 2952px;">    <span class="ace_identifier">m_rotation</span> <span class="ace_keyword ace_operator">+=</span> <span class="ace_identifier">m_rotationSpeed</span> <span class="ace_keyword ace_operator">*</span> <span class="ace_identifier">dt</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 2976px;">    <span class="ace_keyword">if</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">m_rotation</span> <span class="ace_keyword ace_operator">&gt;=</span> <span class="ace_constant ace_numeric">360.</span><span class="ace_identifier">f</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 3000px;">        <span class="ace_identifier">m_rotation</span> <span class="ace_keyword ace_operator">-=</span> <span class="ace_constant ace_numeric">360.</span><span class="ace_identifier">f</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3024px;"><span class="ace_paren ace_rparen">}</span></div><div class="ace_line" style="height: 24px; top: 3048px;"></div><div class="ace_line" style="height: 24px; top: 3072px;"><span class="ace_identifier">void</span> <span class="ace_identifier">ColorSquare</span><span class="ace_punctuation">::</span><span class="ace_identifier">Draw</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">RenderWindow</span><span class="ace_keyword ace_operator">&amp;</span> <span class="ace_identifier">window</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 3096px;"><span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 3120px;">    <span class="ace_keyword">if</span> <span class="ace_paren ace_lparen">(</span>!<span class="ace_identifier">isActive</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword">return</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3144px;"></div><div class="ace_line" style="height: 24px; top: 3168px;">    <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Transform</span> <span class="ace_identifier">transform</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3192px;">    <span class="ace_identifier">transform</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">translate</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">position</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3216px;">    <span class="ace_identifier">transform</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">rotate</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">m_rotation</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3240px;"></div><div class="ace_line" style="height: 24px; top: 3264px;">    <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">RenderStates</span> <span class="ace_identifier">states</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3288px;">    <span class="ace_identifier">states</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">transform</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">transform</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3312px;"></div><div class="ace_line" style="height: 24px; top: 3336px;">    <span class="ace_identifier">window</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">draw</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">m_vertices</span><span class="ace_punctuation">,</span> <span class="ace_identifier">states</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3360px;"><span class="ace_paren ace_rparen">}</span></div><div class="ace_line" style="height: 24px; top: 3384px;"></div><div class="ace_line" style="height: 24px; top: 3408px;"><span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">FloatRect</span> <span class="ace_identifier">ColorSquare</span><span class="ace_punctuation">::</span><span class="ace_identifier">getBounds</span><span class="ace_paren ace_lparen">(</span><span class="ace_paren ace_rparen">)</span> <span class="ace_identifier">const</span></div><div class="ace_line" style="height: 24px; top: 3432px;"><span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 3456px;">    <span class="ace_keyword">return</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">FloatRect</span><span class="ace_paren ace_lparen">(</span></div><div class="ace_line" style="height: 24px; top: 3480px;">        <span class="ace_identifier">position</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">x</span> <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">m_size</span> <span class="ace_keyword ace_operator">*</span> <span class="ace_constant ace_numeric">0.5</span><span class="ace_identifier">f</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 3504px;">        <span class="ace_identifier">position</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">y</span> <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">m_size</span> <span class="ace_keyword ace_operator">*</span> <span class="ace_constant ace_numeric">0.5</span><span class="ace_identifier">f</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 3528px;">        <span class="ace_identifier">m_size</span><span class="ace_punctuation">,</span></div><div class="ace_line" style="height: 24px; top: 3552px;">        <span class="ace_identifier">m_size</span></div><div class="ace_line" style="height: 24px; top: 3576px;">    <span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3600px;"><span class="ace_paren ace_rparen">}</span></div><div class="ace_line" style="height: 24px; top: 3624px;"></div><div class="ace_line" style="height: 24px; top: 3648px;"><span class="ace_support ace_function">bool</span> <span class="ace_identifier">ColorSquare</span><span class="ace_punctuation">::</span><span class="ace_identifier">checkCollision</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">FloatRect</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span> <span class="ace_identifier">playerColor</span><span class="ace_punctuation">,</span> <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">playerPos</span><span class="ace_paren ace_rparen">)</span> <span class="ace_identifier">const</span></div><div class="ace_line" style="height: 24px; top: 3672px;"><span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 3696px;">    <span class="ace_support ace_function">float</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">m_size</span> <span class="ace_keyword ace_operator">*</span> <span class="ace_constant ace_numeric">0.5</span><span class="ace_identifier">f</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3720px;">    <span class="ace_support ace_function">float</span> <span class="ace_identifier">inner</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">-</span> <span class="ace_identifier">m_thickness</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3744px;"></div><div class="ace_line" style="height: 24px; top: 3768px;">    <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Convert</span> <span class="ace_identifier">player</span> <span class="ace_identifier">position</span> → <span class="ace_identifier">local</span> <span class="ace_identifier">square</span> <span class="ace_identifier">coordinates</span></div><div class="ace_line" style="height: 24px; top: 3792px;">    <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Transform</span> <span class="ace_identifier">inv</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3816px;">    <span class="ace_identifier">inv</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">translate</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">position</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3840px;">    <span class="ace_identifier">inv</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">rotate</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">m_rotation</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3864px;">    <span class="ace_identifier">inv</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">inv</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">getInverse</span><span class="ace_paren ace_lparen">(</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3888px;"></div><div class="ace_line" style="height: 24px; top: 3912px;">    <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Vector2f</span> <span class="ace_identifier">local</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">inv</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">transformPoint</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">playerPos</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3936px;"></div><div class="ace_line" style="height: 24px; top: 3960px;">    <span class="ace_support ace_function">float</span> <span class="ace_identifier">x</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">local</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">x</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 3984px;">    <span class="ace_support ace_function">float</span> <span class="ace_identifier">y</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">local</span><span class="ace_punctuation">.</span><span class="ace_function ace_support">y</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 4008px;"></div><div class="ace_line" style="height: 24px; top: 4032px;">    <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Out</span> <span class="ace_identifier">of</span> <span class="ace_identifier">square</span> <span class="ace_support ace_function">range</span> <span class="ace_identifier">entirely</span> → <span class="ace_identifier">no</span> <span class="ace_identifier">collision</span></div><div class="ace_line" style="height: 24px; top: 4056px;">    <span class="ace_keyword">if</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">std</span><span class="ace_punctuation">::</span><span class="ace_support ace_function">abs</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">x</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword ace_operator">&gt;</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">2</span> <span class="ace_keyword ace_operator">||</span> <span class="ace_identifier">std</span><span class="ace_punctuation">::</span><span class="ace_support ace_function">abs</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">y</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword ace_operator">&gt;</span> <span class="ace_identifier">half</span> <span class="ace_keyword ace_operator">+</span> <span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 4080px;">        <span class="ace_keyword">return</span> <span class="ace_identifier">false</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 4104px;"></div><div class="ace_line" style="height: 24px; top: 4128px;">    <span class="ace_support ace_function">int</span> <span class="ace_identifier">touchedSide</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_keyword ace_operator">-</span><span class="ace_constant ace_numeric">1</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 4152px;"></div><div class="ace_line" style="height: 24px; top: 4176px;">    <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Detect</span> <span class="ace_identifier">which</span> <span class="ace_identifier">side</span> <span class="ace_identifier">player</span> <span class="ace_keyword">is</span> <span class="ace_identifier">touching</span></div><div class="ace_line" style="height: 24px; top: 4200px;">    <span class="ace_keyword">if</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">std</span><span class="ace_punctuation">::</span><span class="ace_support ace_function">abs</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">x</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword ace_operator">&gt;=</span> <span class="ace_identifier">inner</span> <span class="ace_keyword ace_operator">&amp;&amp;</span> <span class="ace_identifier">std</span><span class="ace_punctuation">::</span><span class="ace_support ace_function">abs</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">x</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword ace_operator">&lt;=</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 4224px;">        <span class="ace_identifier">touchedSide</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">x</span> <span class="ace_keyword ace_operator">&lt;</span> <span class="ace_constant ace_numeric">0</span> ? <span class="ace_constant ace_numeric">0</span> <span class="ace_punctuation">:</span> <span class="ace_constant ace_numeric">2</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span> <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Left</span> <span class="ace_keyword">or</span> <span class="ace_identifier">Right</span></div><div class="ace_line" style="height: 24px; top: 4248px;">    <span class="ace_keyword">else</span> <span class="ace_keyword">if</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">std</span><span class="ace_punctuation">::</span><span class="ace_support ace_function">abs</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">y</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword ace_operator">&gt;=</span> <span class="ace_identifier">inner</span> <span class="ace_keyword ace_operator">&amp;&amp;</span> <span class="ace_identifier">std</span><span class="ace_punctuation">::</span><span class="ace_support ace_function">abs</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">y</span><span class="ace_paren ace_rparen">)</span> <span class="ace_keyword ace_operator">&lt;=</span> <span class="ace_identifier">half</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 4272px;">        <span class="ace_identifier">touchedSide</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">y</span> <span class="ace_keyword ace_operator">&lt;</span> <span class="ace_constant ace_numeric">0</span> ? <span class="ace_constant ace_numeric">1</span> <span class="ace_punctuation">:</span> <span class="ace_constant ace_numeric">3</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span> <span class="ace_keyword ace_operator">//</span> <span class="ace_identifier">Top</span> <span class="ace_keyword">or</span> <span class="ace_identifier">Bottom</span></div><div class="ace_line" style="height: 24px; top: 4296px;"></div><div class="ace_line" style="height: 24px; top: 4320px;">    <span class="ace_keyword">if</span> <span class="ace_paren ace_lparen">(</span><span class="ace_identifier">touchedSide</span> <span class="ace_keyword ace_operator">==</span> <span class="ace_keyword ace_operator">-</span><span class="ace_constant ace_numeric">1</span><span class="ace_paren ace_rparen">)</span></div><div class="ace_line" style="height: 24px; top: 4344px;">        <span class="ace_keyword">return</span> <span class="ace_identifier">false</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 4368px;"></div><div class="ace_line" style="height: 24px; top: 4392px;">    <span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span> <span class="ace_identifier">sideColor</span> <span class="ace_keyword ace_operator">=</span> <span class="ace_identifier">getColorAtSide</span><span class="ace_paren ace_lparen">(</span><span class="ace_identifier">touchedSide</span><span class="ace_paren ace_rparen">)</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 4416px;"></div><div class="ace_line" style="height: 24px; top: 4440px;">    <span class="ace_keyword">return</span> <span class="ace_identifier">sideColor</span> <span class="ace_keyword ace_operator">!=</span> <span class="ace_identifier">playerColor</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 4464px;"><span class="ace_paren ace_rparen">}</span></div><div class="ace_line" style="height: 24px; top: 4488px;"></div><div class="ace_line" style="height: 24px; top: 4512px;"><span class="ace_identifier">sf</span><span class="ace_punctuation">::</span><span class="ace_identifier">Color</span> <span class="ace_identifier">ColorSquare</span><span class="ace_punctuation">::</span><span class="ace_identifier">getColorAtSide</span><span class="ace_paren ace_lparen">(</span><span class="ace_support ace_function">int</span> <span class="ace_identifier">side</span><span class="ace_paren ace_rparen">)</span> <span class="ace_identifier">const</span></div><div class="ace_line" style="height: 24px; top: 4536px;"><span class="ace_paren ace_lparen">{</span></div><div class="ace_line" style="height: 24px; top: 4560px;">    <span class="ace_keyword">return</span> <span class="ace_identifier">m_colors</span><span class="ace_paren ace_lparen">[</span><span class="ace_identifier">side</span><span class="ace_paren ace_rparen">]</span><span class="ace_punctuation">;</span></div><div class="ace_line" style="height: 24px; top: 4584px;"><span class="ace_paren ace_rparen">}</span></div><div class="ace_line" style="height: 24px; top: 4608px;"></div></div><div class="ace_layer ace_marker-layer"></div><div class="ace_layer ace_cursor-layer ace_hidden-cursors"><div class="ace_cursor" style="display: block; top: 4608px; left: 4px; width: 8px; height: 24px;"></div></div></div></div><div class="ace_scrollbar ace_scrollbar-v" style="display: none; width: 20px; height: 8430px; bottom: 15px;"><div class="ace_scrollbar-inner" style="width: 20px; height: 4662px;">&nbsp;</div></div><div class="ace_scrollbar ace_scrollbar-h" style="height: 20px; left: 33px; right: 0px; width: 518px;"><div class="ace_scrollbar-inner" style="height: 20px; width: 949px;">&nbsp;</div></div><div style="height: auto; width: auto; top: 0px; left: 0px; visibility: hidden; position: absolute; white-space: pre; font: inherit; overflow: hidden;"><div style="height: auto; width: auto; top: 0px; left: 0px; visibility: hidden; position: absolute; white-space: pre; font: inherit; overflow: visible;">הההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההההה</div><div style="height: auto; width: auto; top: 0px; left: 0px; visibility: hidden; position: absolute; white-space: pre; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; overflow: visible;">XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div></div></div></div></div><script>!function(e){function t(t){for(var n,i,l=t[0],a=t[1],f=t[2],p=0,s=[];p<l.length;p++)i=l[p],Object.prototype.hasOwnProperty.call(o,i)&&o[i]&&s.push(o[i][0]),o[i]=0;for(n in a)Object.prototype.hasOwnProperty.call(a,n)&&(e[n]=a[n]);for(c&&c(t);s.length;)s.shift()();return u.push.apply(u,f||[]),r()}function r(){for(var e,t=0;t<u.length;t++){for(var r=u[t],n=!0,l=1;l<r.length;l++){var a=r[l];0!==o[a]&&(n=!1)}n&&(u.splice(t--,1),e=i(i.s=r[0]))}return e}var n={},o={1:0},u=[];function i(t){if(n[t])return n[t].exports;var r=n[t]={i:t,l:!1,exports:{}};return e[t].call(r.exports,r,r.exports,i),r.l=!0,r.exports}i.m=e,i.c=n,i.d=function(e,t,r){i.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},i.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},i.t=function(e,t){if(1&t&&(e=i(e)),8&t)return e;if(4&t&&"object"==typeof e&&e&&e.__esModule)return e;var r=Object.create(null);if(i.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:e}),2&t&&"string"!=typeof e)for(var n in e)i.d(r,n,function(t){return e[t]}.bind(null,n));return r},i.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return i.d(t,"a",t),t},i.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},i.p="./";var l=this["webpackJsonpstreamlit-code-editor"]=this["webpackJsonpstreamlit-code-editor"]||[],a=l.push.bind(l);l.push=t,l=l.slice();for(var f=0;f<l.length;f++)t(l[f]);var c=a;r()}([])</script><script src="./2.519de878.chunk.js.download"></script><script src="./main.1bb1c91a.chunk.js.download"></script></body></html>
